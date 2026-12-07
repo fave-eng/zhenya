@@ -1006,6 +1006,9 @@
     utterance.rate = 1;
     utterance.pitch = 1;
     utterance.volume = 1;
+    const danielVoice = (speech.getVoices?.() || []).find(v => v.voiceURI === 'com.apple.voice.compact.en-GB.Daniel');
+    if (!danielVoice) { ctx.toast('Daniel (British English) is unavailable on this device.'); return; }
+    utterance.voice = danielVoice;
     speech.speak(utterance);
   }
 
